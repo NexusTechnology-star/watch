@@ -1,0 +1,181 @@
+/* ============================================
+   GLOBAL VARIABLES
+   ============================================ */
+
+:root {
+  --bg: #f3f4f6; /* Light grey background */
+  --card-bg: #ffffff;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text: #111827;
+  --subtle: #6b7280;
+
+  --radius: 12px;
+  --shadow: 0 10px 45px rgba(0, 0, 0, 0.06);
+  --transition: 0.25s ease;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --text: #f8fafc;
+    --subtle: #94a3b8;
+    --shadow: 0 10px 45px rgba(0,0,0,0.5);
+  }
+}
+
+/* ============================================
+   PAGE BACKGROUND & LAYOUT
+   ============================================ */
+
+body {
+  background: var(--bg) !important;
+  font-family: "Inter", sans-serif;
+  color: var(--text) !important;
+}
+
+/* Center the login container */
+#kc-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90vh;
+}
+
+/* ============================================
+   LOGIN CARD
+   ============================================ */
+
+#kc-login, 
+#kc-form-login, 
+#kc-register-form-wrapper {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 360px;
+  transition: var(--transition);
+}
+
+/* Fade-in animation */
+#kc-login {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.45s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page title */
+#kc-page-title, 
+#kc-form-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+/* ============================================
+   INPUT STYLING
+   ============================================ */
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 15px;
+  transition: var(--transition);
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  outline: none;
+}
+
+/* ============================================
+   SUBMIT BUTTON
+   ============================================ */
+
+#kc-login input[type="submit"],
+input[type="submit"] {
+  width: 100%;
+  background: var(--primary) !important;
+  color: white !important;
+  font-size: 15px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: none !important;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#kc-login input[type="submit"]:hover {
+  background: var(--primary-hover) !important;
+  transform: translateY(-2px);
+}
+
+/* Remember me / forgot password area */
+#kc-form-options {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--subtle);
+}
+
+#kc-form-options a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+#kc-form-options a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   ERROR & MESSAGE BOXES
+   ============================================ */
+
+#kc-feedback-wrapper .alert {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  padding: 12px;
+  border-radius: var(--radius);
+  color: #b91c1c;
+  margin-bottom: 15px;
+}
+
+/* ============================================
+   FOOTER OR SOCIAL LINKS (optional)
+   ============================================ */
+
+.kc-social-links {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.kc-social-links a {
+  color: var(--primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.kc-social-links a:hover {
+  text-decoration: underline;
+}

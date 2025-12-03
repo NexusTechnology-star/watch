@@ -1,0 +1,122 @@
+version: "3.9"
+
+services:
+
+  # ===========================
+  # 🟧 GO BACKEND (API + WS)
+  # ===========================
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: watch-backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: postgres
+      DB_USER: watch
+      DB_PASSWORD: watchpass
+      DB_NAME: watchdb
+    depends_on:
+      - postgres
+    networks:
+      - watch_net
+
+  # ===========================
+  # 🟦 NEXT.JS FRONTEND
+  # ===========================
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: watch-frontend
+    environment:
+      - PORT=3001
+    ports:
+      - "3001:3001"
+    depends_on:
+      - backend
+    networks:
+      - watch_net
+
+  # ===========================
+  # 🟩 NGINX PROXY
+  # ===========================
+  proxy:
+    build:
+      context: ./proxy
+    container_name: watch-proxy
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+      - keycloak
+    networks:
+      - watch_net
+
+  # ===========================
+  # 🟥 POSTGRES
+  # ===========================
+  postgres:
+    image: postgres:15-alpine
+    container_name: watch-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: watchdb
+      POSTGRES_USER: watch
+      POSTGRES_PASSWORD: watchpass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - watch_net
+    ports:
+      - "5433:5432"
+
+  # ===========================
+  # 🟪 KEYCLOAK AUTH SERVER
+  # ===========================
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.5
+    container_name: watch-keycloak
+
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/watchdb
+      KC_DB_USERNAME: watch
+      KC_DB_PASSWORD: watchpass
+
+    command:
+      - start-dev
+      - --import-realm
+
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+
+      # ⬇⬇⬇ أهم شيء: ربط جميع الثيمات بما فيها keywind
+      - ./keycloak/themes:/opt/keycloak/themes
+
+    depends_on:
+      - postgres
+
+    ports:
+      - "8090:8080"
+
+    networks:
+      - watch_net
+
+# ===========================
+# VOLUMES
+# ===========================
+volumes:
+  pgdata:
+
+# ===========================
+# NETWORKS
+# ===========================
+networks:
+  watch_net:
+    driver: bridge

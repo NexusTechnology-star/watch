@@ -1,0 +1,27 @@
+{
+  "realm": "watch-realm",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "watch-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456"
+        }
+      ]
+    }
+  ]
+}
